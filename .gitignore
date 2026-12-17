@@ -1,0 +1,9 @@
+outputs/weights/
+*.pt
+fruits360/
+outputs.zip
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+fruit-classifier.zip
+_check/
