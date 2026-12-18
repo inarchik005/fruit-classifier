@@ -12,8 +12,8 @@ when both are trained on studio photos and tested on real photos I took with my 
 
 | Split | Source | Size |
 |---|---|---|
-| Train | [Fruits-360](https://github.com/fruits-360) (MIT license), 100×100 studio photos on white background, all varieties of the 5 fruits, balanced per class | see notebook |
-| Validation | Fruits-360 `Test` folder (images not used for training), balanced per class | see notebook |
+| Train | [Fruits-360](https://github.com/fruits-360) (MIT license), 100×100 studio photos on white background, all varieties of the 5 fruits, balanced per class | 4910 (982 per class) |
+| Validation | Fruits-360 `Test` folder (images not used for training), balanced per class | 1650 (330 per class) |
 | Test | my own phone photos, `data/test/`, pushed before any training | 152 (apple 30, banana 26, lemon 30, orange 35, tomato 31) |
 
 Train and validation come from Fruits-360, test comes only from my phone, so the test set cannot overlap
@@ -58,20 +58,45 @@ Examples:
 | frozen | ResNet18, only the last layer trained | ImageNet | yes | 0 |
 | regularization | ResNet18, all layers fine-tuned | ImageNet | **no** | 0 |
 
+Hardware: Google Colab, Tesla T4; versions in `requirements.txt`, `environment.txt`. Seeds fixed with `set_seed`.
 Loss: cross-entropy. Optimizer: Adam (lr 1e-3 for the small CNN and the frozen model, 1e-4 for fine-tuning).
 8 epochs, batch 64, input 224×224, ImageNet normalization. The checkpoint with the best validation macro-F1 is kept.
 The test set is used once, after all runs are finished.
 
-## Results (test set)
+## Results (test set, 152 own photos)
 
-_(filled after training, from `outputs/test_summary.csv`)_
+| Model | Seeds | Accuracy | Macro-F1 |
+|---|---|---|---|
+| small CNN from scratch (baseline) | 3 | 0.263 ± 0.040 | **0.225 ± 0.032** |
+| ResNet18 fine-tuned (main) | 3 | 0.660 ± 0.043 | **0.609 ± 0.057** |
+| ResNet18 frozen, only last layer trained | 1 | 0.697 | 0.706 |
+| ResNet18 fine-tuned, no augmentation | 1 | 0.566 | 0.528 (vs 0.663 with augmentation, same seed 0) |
 
-| Model | Accuracy | Macro-F1 (mean ± std) |
-|---|---|---|
-| small CNN from scratch | | |
-| ResNet18 fine-tuned | | |
-| ResNet18 frozen | | |
-| ResNet18 fine-tuned, no augmentation | | |
+Mean ± standard deviation over seeds 0, 1, 2. Full numbers: `outputs/test_results.csv`, `outputs/test_summary.csv`.
+
+**Main result.** On real phone photos the pretrained ResNet18 is far better than the CNN from scratch
+(macro-F1 0.61 vs 0.23; with 5 balanced classes, guessing gives about 0.2).
+
+**What did not work.**
+- Validation did not predict test performance. On Fruits-360 validation the CNN reached macro-F1 0.82–0.86 and
+  ResNet18 reached 1.00, but on my photos they got 0.23 and 0.61. Validation comes from the same studio domain
+  (white background) as training, so it cannot show the domain shift to real photos.
+- Fine-tuning all layers was not better than the frozen feature extractor (0.61 vs 0.71, frozen is one seed only).
+  A likely reason: with all layers trainable the network adapts to white-background studio images.
+
+**Regularization test.** Removing augmentation lowered macro-F1 from 0.663 to 0.528 (seed 0),
+so augmentation (random crop, rotation, colour jitter) helps on real photos.
+
+**Errors.** The main model (ResNet18 fine-tuned, seed 0) makes 45 errors out of 152. Most errors are bananas
+predicted as orange/apple on carpet, plastic bags or wooden crates, and lemons predicted as orange (warm light,
+plastic bag). Every error with its cause: `outputs/errors.csv`; examples: `outputs/plots/errors.png`.
+
+| Cause | Errors |
+|---|---|
+| background (carpet, plastic bag, crates, hand) | 21 |
+| look-alike class (lemon ↔ orange) + background / light | 15 |
+| light (dark photo) + background | 6 |
+| small or cut-off object | 3 |
 
 ## Repository
 
@@ -101,4 +126,4 @@ requirements.txt, environment.txt
    ```
 3. Inference demo: last cell of the notebook (downloads the weights from the GitHub release).
 
-Trained weights: _(link to the GitHub release)_
+Trained weights: https://github.com/inarchik005/fruit-classifier/releases/tag/v1

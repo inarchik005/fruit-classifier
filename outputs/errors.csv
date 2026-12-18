@@ -1,0 +1,46 @@
+path,true,pred,confidence,cause
+data/test/banana/banana_003.jpg,banana,tomato,0.3439,"background: several bananas, cluttered carpet"
+data/test/banana/banana_004.jpg,banana,orange,0.5197,"background: grey carpet, banana fills frame diagonally"
+data/test/banana/banana_005.jpg,banana,orange,0.6186,"background: grey carpet, banana fills frame diagonally"
+data/test/banana/banana_006.jpg,banana,orange,0.6832,"background: grey carpet, banana fills frame diagonally"
+data/test/banana/banana_007.jpg,banana,orange,0.4872,"background: grey carpet, banana fills frame diagonally"
+data/test/banana/banana_008.jpg,banana,orange,0.9021,background: plastic bag + carpet
+data/test/banana/banana_009.jpg,banana,orange,0.9061,background: plastic bag + carpet
+data/test/banana/banana_010.jpg,banana,orange,0.8619,background: plastic bag + carpet
+data/test/banana/banana_012.jpg,banana,orange,0.7522,background: plastic bag + carpet
+data/test/banana/banana_013.jpg,banana,orange,0.6168,background: plastic bag + carpet
+data/test/banana/banana_014.jpg,banana,apple,0.5287,background: wooden crates / floor (brown-red tones)
+data/test/banana/banana_015.jpg,banana,apple,0.516,background: wooden crates / floor (brown-red tones)
+data/test/banana/banana_016.jpg,banana,apple,0.7218,background: wooden crates / floor (brown-red tones)
+data/test/banana/banana_017.jpg,banana,tomato,0.5605,background: red box dominates the frame
+data/test/banana/banana_023.jpg,banana,orange,0.6919,"light + background: dark carpet, red objects at the edge"
+data/test/banana/banana_024.jpg,banana,apple,0.4167,"light + background: dark carpet, red objects at the edge"
+data/test/banana/banana_025.jpg,banana,apple,0.3813,"light + background: dark carpet, red objects at the edge"
+data/test/banana/banana_026.jpg,banana,orange,0.8119,"light + background: dark carpet, red objects at the edge"
+data/test/lemon/lemon_001.jpg,lemon,apple,0.4436,background: wooden crate
+data/test/lemon/lemon_005.jpg,lemon,apple,0.6769,background: wooden crate
+data/test/lemon/lemon_006.jpg,lemon,apple,0.4947,background: wooden crate
+data/test/lemon/lemon_009.jpg,lemon,apple,0.4234,background: wooden crate
+data/test/lemon/lemon_010.jpg,lemon,orange,0.5926,look-alike + light: warm light makes lemon look orange
+data/test/lemon/lemon_012.jpg,lemon,orange,0.5584,look-alike + light: warm light makes lemon look orange
+data/test/lemon/lemon_014.jpg,lemon,orange,0.9503,look-alike + light: warm light makes lemon look orange
+data/test/lemon/lemon_015.jpg,lemon,orange,0.8682,look-alike + light: warm light makes lemon look orange
+data/test/lemon/lemon_016.jpg,lemon,orange,0.3327,"look-alike: lemon in hand, orange-yellow tone"
+data/test/lemon/lemon_018.jpg,lemon,orange,0.6909,"look-alike + background: lemon on plastic bag, colour close to orange"
+data/test/lemon/lemon_019.jpg,lemon,orange,0.8971,"look-alike + background: lemon on plastic bag, colour close to orange"
+data/test/lemon/lemon_020.jpg,lemon,orange,0.9617,"look-alike + background: lemon on plastic bag, colour close to orange"
+data/test/lemon/lemon_021.jpg,lemon,orange,0.9056,"look-alike + background: lemon on plastic bag, colour close to orange"
+data/test/lemon/lemon_022.jpg,lemon,orange,0.8975,"look-alike + background: lemon on plastic bag, colour close to orange"
+data/test/lemon/lemon_023.jpg,lemon,orange,0.6787,"look-alike + background: lemon on plastic bag, colour close to orange"
+data/test/lemon/lemon_024.jpg,lemon,orange,0.561,"look-alike + background: lemon on plastic bag, colour close to orange"
+data/test/lemon/lemon_025.jpg,lemon,orange,0.636,light: dark photo
+data/test/lemon/lemon_026.jpg,lemon,orange,0.8005,light: dark photo
+data/test/lemon/lemon_027.jpg,lemon,tomato,0.3614,background: hand + bright rice-like surface
+data/test/lemon/lemon_029.jpg,lemon,apple,0.4413,small object: lemon is tiny and far away
+data/test/lemon/lemon_030.jpg,lemon,orange,0.7364,small object + background: far away on bright surface
+data/test/orange/orange_010.jpg,orange,tomato,0.4539,"angle: orange cut off by frame, blurry"
+data/test/orange/orange_031.jpg,orange,lemon,0.5122,look-alike: smooth small orange on brown chair looks like lemon
+data/test/orange/orange_032.jpg,orange,lemon,0.8748,look-alike: smooth small orange on brown chair looks like lemon
+data/test/orange/orange_033.jpg,orange,lemon,0.9203,look-alike: smooth small orange on brown chair looks like lemon
+data/test/orange/orange_034.jpg,orange,tomato,0.8599,background: hand covers part of the fruit
+data/test/orange/orange_035.jpg,orange,tomato,0.3801,background: hand + cluttered table

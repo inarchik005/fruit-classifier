@@ -1,0 +1,7 @@
+,,test_accuracy,test_accuracy,test_accuracy,test_macro_f1,test_macro_f1,test_macro_f1
+,,mean,std,count,mean,std,count
+model,augment,,,,,,
+cnn_scratch,True,0.263,0.04,3,0.225,0.032,3
+resnet18_frozen,True,0.697,,1,0.706,,1
+resnet18_ft,False,0.566,,1,0.528,,1
+resnet18_ft,True,0.66,0.043,3,0.609,0.057,3

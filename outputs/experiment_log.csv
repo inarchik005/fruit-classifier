@@ -1,0 +1,9 @@
+run_id,model,augment,seed,lr,epochs,best_epoch,best_val_macro_f1,minutes,status,note
+cnn_scratch_aug_s0,cnn_scratch,True,0,0.001,8,7,0.8642,5.1,ok,
+cnn_scratch_aug_s1,cnn_scratch,True,1,0.001,8,6,0.8204,5.0,ok,
+cnn_scratch_aug_s2,cnn_scratch,True,2,0.001,8,7,0.8525,4.9,ok,
+resnet18_ft_aug_s0,resnet18_ft,True,0,0.0001,8,5,1.0,5.0,ok,
+resnet18_ft_aug_s1,resnet18_ft,True,1,0.0001,8,6,1.0,5.0,ok,
+resnet18_ft_aug_s2,resnet18_ft,True,2,0.0001,8,4,1.0,5.0,ok,
+resnet18_frozen_aug_s0,resnet18_frozen,True,0,0.001,8,6,0.941,4.5,ok,
+resnet18_ft_noaug_s0,resnet18_ft,False,0,0.0001,8,2,1.0,2.9,ok,
